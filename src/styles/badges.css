@@ -1,0 +1,474 @@
+/* Badge System Styles */
+
+/* Badge Display */
+.badge-display {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.badge-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.badge-icon.unlocked {
+  animation: badgeGlow 2s ease-in-out infinite;
+}
+
+.badge-icon.locked {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.badge-emoji {
+  font-size: inherit;
+  line-height: 1;
+}
+
+.badge-lock-icon {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background: var(--surface-card);
+  border-radius: 50%;
+  padding: 2px;
+  color: var(--text-muted);
+}
+
+.badge-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Badge Unlock Animation */
+.badge-unlock-overlay {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gradient-success);
+  color: white;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+}
+
+.badge-unlock-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Badge Collection */
+.badge-collection {
+  padding: var(--space-4);
+}
+
+.badge-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.badge-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.badge-info {
+  text-align: center;
+}
+
+.badge-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 var(--space-1);
+}
+
+.badge-description {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0 0 var(--space-2);
+  line-height: 1.4;
+}
+
+.badge-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.badge-rarity {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.badge-rarity.common {
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.badge-rarity.rare {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--accent);
+}
+
+.badge-rarity.legendary {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+}
+
+.badge-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Badge Unlock Toast */
+.badge-unlock-toast {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+.toast-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.toast-icon {
+  color: white;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.toast-text {
+  flex: 1;
+}
+
+.toast-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 var(--space-1);
+}
+
+.toast-badge-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 var(--space-1);
+}
+
+.toast-description {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.toast-close:hover {
+  color: var(--text);
+}
+
+/* Streak Counter */
+.streak-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.streak-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+}
+
+.streak-boost {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: var(--gradient-success);
+  color: white;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-lg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 10;
+}
+
+.streak-icon {
+  flex-shrink: 0;
+}
+
+.streak-info {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.streak-number {
+  font-weight: 800;
+  font-size: 1.5em;
+  line-height: 1;
+}
+
+.streak-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.streak-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  margin-top: var(--space-2);
+}
+
+.streak-message {
+  text-align: center;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.streak-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.progress-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.streak-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--warning);
+}
+
+/* Streak Calendar */
+.streak-calendar {
+  padding: var(--space-4);
+  background: var(--surface-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+}
+
+.calendar-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 var(--space-4);
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.calendar-day.active {
+  background: var(--gradient-success);
+  color: white;
+}
+
+.calendar-day.current {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--accent);
+}
+
+.calendar-day.inactive {
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.calendar-day:hover {
+  transform: scale(1.1);
+}
+
+.day-number {
+  line-height: 1;
+}
+
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-color.active {
+  background: var(--gradient-success);
+}
+
+.legend-color.current {
+  background: var(--gradient-primary);
+}
+
+.legend-color.inactive {
+  background: var(--surface);
+}
+
+/* Animations */
+@keyframes badgeGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(245, 158, 11, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .badge-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  
+  .badge-unlock-toast {
+    right: var(--space-2);
+    left: var(--space-2);
+    min-width: auto;
+  }
+  
+  .calendar-grid {
+    gap: var(--space-1);
+  }
+  
+  .calendar-legend {
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: center;
+  }
+}
